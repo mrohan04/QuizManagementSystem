@@ -1,0 +1,19 @@
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\bin\Debug\Quiz Management System.exe.config
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\bin\Debug\Quiz Management System.exe
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\bin\Debug\Quiz Management System.pdb
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz Management System.csproj.AssemblyReference.cache
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz_Management_System.Admin_Dashboard.resources
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz_Management_System.Attemps.resources
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz_Management_System.Attempt.resources
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz_Management_System.Login.resources
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz_Management_System.Properties.Resources.resources
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz_Management_System.Questions.resources
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz_Management_System.Quiz_Questions.resources
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz_Management_System.Quizes.resources
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz_Management_System.Results.resources
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz_Management_System.Student_Dashboard.resources
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz_Management_System.Students.resources
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz Management System.csproj.GenerateResource.cache
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz Management System.csproj.CoreCompileInputs.cache
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz Management System.exe
+C:\Users\M ROHAN\source\repos\Quiz Management System\Quiz Management System\obj\Debug\Quiz Management System.pdb
