@@ -76,7 +76,7 @@ namespace Quiz_Management_System
                 {
                     command.CommandType = System.Data.CommandType.StoredProcedure;
                     command.CommandText = selectedStudentId.HasValue ? "UPD_STUDENT" : "INS_STUDENT";
-                    connection.InfoMessage += Connection_InfoMessage;
+                    connection.InfoMessage += FormHelpers.CreateSqlInfoMessageHandler("Students");
 
                     if (selectedStudentId.HasValue)
                         command.Parameters.Add("@id", System.Data.SqlDbType.Int).Value = selectedStudentId.Value;
@@ -125,27 +125,10 @@ namespace Quiz_Management_System
 
             try
             {
-                using (SqlConnection connection = DatabaseConnection.Instance.CreateConnection())
-                {
-                    connection.Open();
-                    using (SqlTransaction transaction = connection.BeginTransaction())
-                    using (SqlCommand command = connection.CreateCommand())
-                    {
-                        command.Transaction = transaction;
-                        command.CommandText = "DELETE FROM ANSWER WHERE attempt_id IN (SELECT id FROM ATTEMPT WHERE student_id = @id); DELETE FROM ATTEMPT WHERE student_id = @id; DELETE FROM STUDENT WHERE id = @id;";
-                        command.Parameters.Add("@id", SqlDbType.Int).Value = selectedStudentId.Value;
-                        try
-                        {
-                            command.ExecuteNonQuery();
-                            transaction.Commit();
-                        }
-                        catch
-                        {
-                            transaction.Rollback();
-                            throw;
-                        }
-                    }
-                }
+                DatabaseConnection.Instance.ExecuteInTransaction(
+                    "DELETE FROM ANSWER WHERE attempt_id IN (SELECT id FROM ATTEMPT WHERE student_id = @id); DELETE FROM ATTEMPT WHERE student_id = @id; DELETE FROM STUDENT WHERE id = @id;",
+                    "@id",
+                    selectedStudentId.Value);
                 ClearForm();
                 LoadStudents();
             }
@@ -153,11 +136,6 @@ namespace Quiz_Management_System
             {
                 MessageBox.Show("The student could not be deleted.\r\n\r\n" + ex.Message, "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-        private void Connection_InfoMessage(object infoSender, SqlInfoMessageEventArgs args)
-        {
-            if (!string.IsNullOrWhiteSpace(args.Message))
-                MessageBox.Show(args.Message, "Students", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void ClearForm()

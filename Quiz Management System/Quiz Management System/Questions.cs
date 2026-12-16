@@ -83,7 +83,7 @@ namespace Quiz_Management_System
                 {
                     command.CommandType = System.Data.CommandType.StoredProcedure;
                     command.CommandText = selectedQuestionId.HasValue ? "UPD_QUESTION" : "INS_QUESTION";
-                    connection.InfoMessage += Connection_InfoMessage;
+                    connection.InfoMessage += FormHelpers.CreateSqlInfoMessageHandler("Questions");
 
                     if (selectedQuestionId.HasValue)
                         command.Parameters.Add("@id", System.Data.SqlDbType.Int).Value = selectedQuestionId.Value;
@@ -138,27 +138,10 @@ namespace Quiz_Management_System
 
             try
             {
-                using (SqlConnection connection = DatabaseConnection.Instance.CreateConnection())
-                {
-                    connection.Open();
-                    using (SqlTransaction transaction = connection.BeginTransaction())
-                    using (SqlCommand command = connection.CreateCommand())
-                    {
-                        command.Transaction = transaction;
-                        command.CommandText = "DELETE FROM ANSWER WHERE question_id = @id; DELETE FROM QUIZ_QUESTION WHERE question_id = @id; DELETE FROM QUESTION WHERE id = @id;";
-                        command.Parameters.Add("@id", SqlDbType.Int).Value = selectedQuestionId.Value;
-                        try
-                        {
-                            command.ExecuteNonQuery();
-                            transaction.Commit();
-                        }
-                        catch
-                        {
-                            transaction.Rollback();
-                            throw;
-                        }
-                    }
-                }
+                DatabaseConnection.Instance.ExecuteInTransaction(
+                    "DELETE FROM ANSWER WHERE question_id = @id; DELETE FROM QUIZ_QUESTION WHERE question_id = @id; DELETE FROM QUESTION WHERE id = @id;",
+                    "@id",
+                    selectedQuestionId.Value);
                 ClearForm();
                 LoadQuestions();
             }
@@ -166,11 +149,6 @@ namespace Quiz_Management_System
             {
                 MessageBox.Show("The question could not be deleted.\r\n\r\n" + ex.Message, "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-        private void Connection_InfoMessage(object infoSender, SqlInfoMessageEventArgs args)
-        {
-            if (!string.IsNullOrWhiteSpace(args.Message))
-                MessageBox.Show(args.Message, "Questions", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void ClearForm()

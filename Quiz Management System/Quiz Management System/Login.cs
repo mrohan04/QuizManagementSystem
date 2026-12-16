@@ -38,15 +38,17 @@ namespace Quiz_Management_System
                 return;
             }
 
-            string tableName = radioButton2.Checked ? "ADMIN" : "STUDENT";
+            string userType = radioButton2.Checked ? "ADMIN" : "STUDENT";
             try
             {
                 using (SqlConnection connection = DatabaseConnection.Instance.CreateConnection())
                 using (SqlCommand command = connection.CreateCommand())
                 {
-                    command.CommandText = "SELECT id FROM " + tableName + " WHERE username = @username AND password = @password";
-                    command.Parameters.AddWithValue("@username", username);
-                    command.Parameters.AddWithValue("@password", password);
+                    command.CommandType = System.Data.CommandType.StoredProcedure;
+                    command.CommandText = "dbo.LOGIN_USER";
+                    command.Parameters.Add("@username", System.Data.SqlDbType.VarChar, 20).Value = username;
+                    command.Parameters.Add("@password", System.Data.SqlDbType.VarChar, 20).Value = password;
+                    command.Parameters.Add("@user_type", System.Data.SqlDbType.VarChar, 10).Value = userType;
 
                     connection.Open();
                     object userId = command.ExecuteScalar();

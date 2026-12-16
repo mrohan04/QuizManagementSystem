@@ -18,27 +18,17 @@ namespace Quiz_Management_System
         private readonly int studentId;
 
         public Quizes()
-            : this(0, false)
+            : this(0, false, 0)
         {
         }
 
         public Quizes(int adminId)
-            : this(adminId, false)
-        {
-        }
-
-        public Quizes(bool readOnly)
-            : this(0, readOnly, 0)
+            : this(adminId, false, 0)
         {
         }
 
         public Quizes(bool readOnly, int studentId)
             : this(0, readOnly, studentId)
-        {
-        }
-
-        private Quizes(int adminId, bool readOnly)
-            : this(adminId, readOnly, 0)
         {
         }
 
@@ -136,7 +126,7 @@ namespace Quiz_Management_System
                 {
                     command.CommandType = System.Data.CommandType.StoredProcedure;
                     command.CommandText = "INS_QUIZ";
-                    connection.InfoMessage += Connection_InfoMessage;
+                    connection.InfoMessage += FormHelpers.CreateSqlInfoMessageHandler("Quizes");
                     command.Parameters.Add("@title", System.Data.SqlDbType.VarChar, 50).Value = title;
                     command.Parameters.Add("@admin_id", System.Data.SqlDbType.Int).Value = adminId;
 
@@ -169,38 +159,16 @@ namespace Quiz_Management_System
 
             try
             {
-                using (SqlConnection connection = DatabaseConnection.Instance.CreateConnection())
-                {
-                    connection.Open();
-                    using (SqlTransaction transaction = connection.BeginTransaction())
-                    using (SqlCommand command = connection.CreateCommand())
-                    {
-                        command.Transaction = transaction;
-                        command.CommandText = "DELETE FROM ANSWER WHERE attempt_id IN (SELECT id FROM ATTEMPT WHERE quiz_id = @id); DELETE FROM ATTEMPT WHERE quiz_id = @id; DELETE FROM QUIZ_QUESTION WHERE quiz_id = @id; DELETE FROM QUIZ WHERE id = @id;";
-                        command.Parameters.Add("@id", SqlDbType.Int).Value = quizId;
-                        try
-                        {
-                            command.ExecuteNonQuery();
-                            transaction.Commit();
-                        }
-                        catch
-                        {
-                            transaction.Rollback();
-                            throw;
-                        }
-                    }
-                }
+                DatabaseConnection.Instance.ExecuteInTransaction(
+                    "DELETE FROM ANSWER WHERE attempt_id IN (SELECT id FROM ATTEMPT WHERE quiz_id = @id); DELETE FROM ATTEMPT WHERE quiz_id = @id; DELETE FROM QUIZ_QUESTION WHERE quiz_id = @id; DELETE FROM QUIZ WHERE id = @id;",
+                    "@id",
+                    quizId);
                 LoadQuizes();
             }
             catch (SqlException ex)
             {
                 MessageBox.Show("The quiz could not be deleted.\r\n\r\n" + ex.Message, "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-        private void Connection_InfoMessage(object infoSender, SqlInfoMessageEventArgs args)
-        {
-            if (!string.IsNullOrWhiteSpace(args.Message))
-                MessageBox.Show(args.Message, "Quizes", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 }

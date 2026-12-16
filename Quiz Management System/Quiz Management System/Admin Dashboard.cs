@@ -23,20 +23,12 @@ namespace Quiz_Management_System
         {
             InitializeComponent();
             this.adminId = adminId;
-            button1.Click += (sender, e) => OpenScreen(new Students());
-            button3.Click += (sender, e) => OpenScreen(new Questions());
-            button4.Click += (sender, e) => OpenScreen(new Quiz_Questions());
-            button6.Click += (sender, e) => OpenScreen(new Quizes(this.adminId));
-            button7.Click += (sender, e) => OpenScreen(new Results());
-            button9.Click += (sender, e) => OpenScreen(new Attemps());
-        }
-
-        private void OpenScreen(Form screen)
-        {
-            using (screen)
-            {
-                screen.ShowDialog(this);
-            }
+            button1.Click += (sender, e) => FormHelpers.ShowDialog(this, new Students());
+            button3.Click += (sender, e) => FormHelpers.ShowDialog(this, new Questions());
+            button4.Click += (sender, e) => FormHelpers.ShowDialog(this, new Quiz_Questions());
+            button6.Click += (sender, e) => FormHelpers.ShowDialog(this, new Quizes(this.adminId));
+            button7.Click += (sender, e) => FormHelpers.ShowDialog(this, new Results());
+            button9.Click += (sender, e) => FormHelpers.ShowDialog(this, new Attemps());
         }
     }
 }

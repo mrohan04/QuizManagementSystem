@@ -65,6 +65,7 @@
     <Compile Include="Attempt.Designer.cs">
       <DependentUpon>Attempt.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormHelpers.cs" />
     <Compile Include="Login.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -148,6 +149,7 @@
     <EmbeddedResource Include="Students.resx">
       <DependentUpon>Students.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="Database Objects Report.md" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

@@ -114,7 +114,7 @@ namespace Quiz_Management_System
                 {
                     command.CommandType = System.Data.CommandType.StoredProcedure;
                     command.CommandText = "INS_QUIZ_QUESTION";
-                    connection.InfoMessage += Connection_InfoMessage;
+                    connection.InfoMessage += FormHelpers.CreateSqlInfoMessageHandler("Quiz Questions");
                     command.Parameters.Add("@quiz_id", System.Data.SqlDbType.Int).Value = Convert.ToInt32(comboBox1.SelectedValue);
                     command.Parameters.Add("@question_id", System.Data.SqlDbType.Int).Value = Convert.ToInt32(comboBox2.SelectedValue);
 
@@ -130,12 +130,6 @@ namespace Quiz_Management_System
             {
                 ShowDatabaseError("The quiz-question mapping could not be saved.", ex);
             }
-        }
-
-        private void Connection_InfoMessage(object infoSender, SqlInfoMessageEventArgs args)
-        {
-            if (!string.IsNullOrWhiteSpace(args.Message))
-                MessageBox.Show(args.Message, "Quiz Questions", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void ShowDatabaseError(string message, SqlException exception)
